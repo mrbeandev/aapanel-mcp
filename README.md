@@ -12,7 +12,7 @@ and ships closed: loopback only, read-only tools, everything else off until you 
 ## Install
 
 ```bash
-./build.sh                      # writes dist/aapanel_mcp-1.1.0.zip
+./build.sh                      # writes dist/aapanel_mcp-1.2.0.zip
 ```
 
 In aaPanel: **App Store → Third-party → Import**, pick the zip, then open **AI MCP Server**.
@@ -38,13 +38,13 @@ Then widen the permissions on the **Permissions** tab — a fresh install can on
 
 ## What the agent gets
 
-104 tools across thirteen domains. Everything the panel exposes over HTTP is reachable;
+111 tools across fourteen domains. Everything the panel exposes over HTTP is reachable;
 the tools cover the common paths with validated arguments, and two raw tools cover the
 rest.
 
 | Domain | Tools |
 |---|---|
-| `sites` | list, inspect, create, delete, domains, PHP version, run directory, rewrite rules, reverse proxies, logs, expiry, start/stop |
+| `sites` | list (PHP/static sites; Node.js projects are under `node`), inspect, create, delete, domains, PHP version, run directory, rewrite rules, reverse proxies, logs, expiry, start/stop |
 | `ssl` | certificate list, per-site status, Let's Encrypt issuance (HTTP-01 or DNS-01), upload, force HTTPS, renew, disable |
 | `databases` | list, inspect, create, delete, password, access grants, backup, SQL import, server status, slow log |
 | `mail` | capability discovery, then read / manage / delete against the installed mail plugin |
@@ -53,6 +53,7 @@ rest.
 | `cron` | list, create, delete, run now, enable/disable, logs |
 | `firewall` | rules, open/close port, block/unblock address, SSH settings and port |
 | `system` | load and disk, versions, processes, installed software, panel log, background tasks, service control, reboot |
+| `node` | Node.js projects: list, info, run state and load, ports, domains, logs, start/stop/restart (write tier) |
 | `docker` | containers, images, networks, volumes, logs, control, delete, system info, raw module call |
 | `apps` | installed apps, app store, status, install, uninstall |
 | `shell` | run a command as root, read the last command's output |

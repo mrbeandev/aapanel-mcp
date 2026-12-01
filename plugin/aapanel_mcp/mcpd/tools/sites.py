@@ -17,10 +17,16 @@ def register(registry):
 
     # ------------------------------------------------------------------- read
 
-    @tool('site_list', 'List the websites on this server.', TIER_READ,
+    @tool('site_list',
+          'List the websites (PHP/static) on this server. Node.js projects are not websites '
+          'to the panel and are listed separately by node_project_list.', TIER_READ,
           schema=obj(dict(PAGE_ARGS)), domain=DOMAIN, title='List websites')
     def site_list(ctx, args):
-        return paged(ctx.panel, 'sites', args, SITE_FIELDS)
+        payload = paged(ctx.panel, 'sites', args, SITE_FIELDS)
+        if isinstance(payload, dict):
+            payload['note'] = ('Only PHP/static websites are listed here. Node.js projects '
+                               '(and other app projects) are separate: call node_project_list.')
+        return payload
 
     @tool('site_info',
           'Everything about one website: paths, bound domains, PHP version, TLS state.',

@@ -319,8 +319,15 @@ class PanelClient:
 
 
 def result_failed(result):
-    """True when a panel response is the panel's own `{status: false}` shape."""
-    return isinstance(result, dict) and result.get('status') is False
+    """True when a panel response is a refusal.
+
+    Two shapes: the classic `{status: false, msg: ...}`, and the v2 controllers'
+    `{status: -1, message: ...}` (public.return_message), where 0 means success.
+    """
+    if not isinstance(result, dict):
+        return False
+    status = result.get('status')
+    return status is False or (type(status) is int and status == -1)
 
 
 def result_message(result, default=''):
@@ -328,4 +335,8 @@ def result_message(result, default=''):
         for key in ('msg', 'message', 'error'):
             if isinstance(result.get(key), str):
                 return result[key]
+        # v2 wraps a plain string as {"message": {"result": "..."}}
+        inner = result.get('message')
+        if isinstance(inner, dict) and isinstance(inner.get('result'), str):
+            return inner['result']
     return default

@@ -203,7 +203,10 @@ class McpRequestHandler(BaseHTTPRequestHandler):
         if self.app.config['bind'].get('trust_forwarded'):
             forwarded = self.headers.get('X-Forwarded-For')
             if forwarded:
-                return forwarded.split(',')[0].strip()
+                # Use the LAST entry: it is the one the trusted reverse proxy appended
+                # ($proxy_add_x_forwarded_for). Earlier entries come from the client and
+                # can be forged, which would let anyone pass the IP allowlist.
+                return forwarded.split(',')[-1].strip()
         return ip
 
     def _send(self, status, body=b'', content_type='application/json', extra=None):
