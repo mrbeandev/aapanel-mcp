@@ -58,6 +58,21 @@ def expect(result, what):
     return result
 
 
+def v2_payload(result, what):
+    """Unwrap a v2 controller response: `{status: 0, message: <data>}`.
+
+    Raises on `{status: -1}` (or the classic `{status: false}`) with the panel's reason.
+    A plain string reply comes back from the panel as `{"result": "..."}`; that is
+    returned as the string itself.
+    """
+    expect(result, what)
+    if isinstance(result, dict) and 'status' in result and 'message' in result:
+        data = result['message']
+        if isinstance(data, dict) and set(data) == {'result'}:
+            return data['result']
+        return data
+    return result
+
 def ok(message, **extra):
     payload = {'status': 'ok', 'message': message}
     payload.update(extra)

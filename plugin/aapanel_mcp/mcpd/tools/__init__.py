@@ -8,11 +8,11 @@ where a mail plugin is).
 """
 
 from ..registry import Registry
-from . import (apps, cron, databases, docker, files, firewall, ftp, mail, raw, sites,
+from . import (apps, cron, databases, docker, files, firewall, ftp, mail, node, raw, sites,
                ssl_certs, system)
 
-MODULES = (sites, ssl_certs, databases, mail, ftp, files, cron, firewall, system, docker,
-           apps, raw)
+MODULES = (sites, ssl_certs, databases, mail, ftp, files, cron, firewall, system, node,
+           docker, apps, raw)
 
 
 def build_registry():
